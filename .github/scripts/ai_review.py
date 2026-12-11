@@ -16,6 +16,7 @@ URL = "https://api.upstage.ai/v1/chat/completions"
 MODEL = "solar-mini-4-5"
 MAX_CHARS = 60000  # Solar 에 보내는 바뀐 내용의 최대 글자 수(강사 예시의 리뷰용 PR 이 약 31,000자)
 MAX_DESIGN_CHARS = 4000  # 함께 보내는 design.md 의 최대 글자 수
+UNFILLED_DESIGN = "(누가 무엇을 묻는지 한 문장으로 적습니다)"  # 스타터 design.md 1번 칸의 안내 문장. 그대로 남아 있으면 아직 채우지 않은 양식입니다
 TIMEOUT = 120  # Solar 의 답을 기다리는 최대 초
 OUTPUT = "review.md"
 
@@ -171,11 +172,14 @@ def mask_secrets(text):
 
 
 def read_design():
-    # design.md 가 있으면 앞부분을 읽어 돌려줍니다
+    # design.md 가 있고 채워져 있으면 앞부분을 읽어 돌려줍니다(채우지 않은 양식은 보내지 않습니다)
     if not os.path.exists("design.md"):
         return ""
     with open("design.md", encoding="utf-8", errors="replace") as f:
-        return f.read()[:MAX_DESIGN_CHARS]
+        text = f.read()
+    if UNFILLED_DESIGN in text:  # 양식의 안내 문장이 그대로면 설계와 견줄 내용이 없습니다
+        return ""
+    return text[:MAX_DESIGN_CHARS]
 
 
 def ask_solar(key, user_text):
