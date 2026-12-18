@@ -16,6 +16,6 @@ __pycache__/
 # 대화를 저장하는 체크포인터 파일(SqliteSaver 를 쓸 때 생김)
 checkpoint.db
 
-# 실행 결과와 공개 저장소에 올리지 않는 원문을 두는 폴더
+# 실행 결과처럼 저장소에 올리지 않는 파일을 두는 폴더
 outputs/
 data/local/
