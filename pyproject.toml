@@ -17,4 +17,6 @@ dependencies = [
     # 10~11일차: 갈래 노드 안의 에이전트(create_agent)와 Jev 분류
     "langchain>=1.5,<1.6",
     "langchain-typesafe>=0.1.0",
+    # 화면과 배포
+    "streamlit>=1.67",
 ]
