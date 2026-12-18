@@ -14,4 +14,7 @@ dependencies = [
     # 11일차: LangGraph 그래프와 체크포인터
     "langgraph>=1.2",
     "langgraph-checkpoint-sqlite>=3.1",
+    # 10~11일차: 갈래 노드 안의 에이전트(create_agent)와 Jev 분류
+    "langchain>=1.5,<1.6",
+    "langchain-typesafe>=0.1.0",
 ]
